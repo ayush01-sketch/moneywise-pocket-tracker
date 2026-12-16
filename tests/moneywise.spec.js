@@ -6,12 +6,17 @@ test.beforeEach(async ({ page }) => {
   await page.reload();
 });
 
-test("dashboard renders summary, charts and seeded transactions", async ({ page }) => {
+test("dashboard renders summary, charts and seeded transactions", async ({ page }, testInfo) => {
   await expect(page.getByRole("heading", { name: /Good morning/ })).toBeVisible();
   await expect(page.getByRole("heading", { name: "Money flow" })).toBeVisible();
   await expect(page.getByRole("heading", { name: "Savings goal" })).toBeVisible();
   await expect(page.getByRole("heading", { name: "Recent transactions" })).toBeVisible();
   await expect(page.locator(".transaction-row").first()).toBeVisible();
+  await page.screenshot({ path: testInfo.outputPath("moneywise-desktop.png"), fullPage: true });
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.reload();
+  await expect(page.getByRole("heading", { name: /Good morning/ })).toBeVisible();
+  await page.screenshot({ path: testInfo.outputPath("moneywise-mobile.png"), fullPage: true });
 });
 
 test("add, search, edit and delete an expense", async ({ page }) => {
