@@ -8,7 +8,10 @@ test.beforeEach(async ({ page }) => {
 
 test("dashboard renders summary, charts and seeded transactions", async ({ page }, testInfo) => {
   await expect(page.getByRole("heading", { name: /Good morning/ })).toBeVisible();
-  await expect(page.getByRole("heading", { name: "Money flow" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Daily water drops" })).toBeVisible();
+  await expect(page.locator(".bucket")).toBeVisible();
+  await expect(page.locator(".water-drop")).toHaveCount(7);
+  await expect(page.locator(".recharts-wrapper")).toHaveCount(0);
   await expect(page.getByRole("heading", { name: "Savings goal" })).toBeVisible();
   await expect(page.getByRole("heading", { name: "Recent transactions" })).toBeVisible();
   await expect(page.locator(".transaction-row").first()).toBeVisible();
