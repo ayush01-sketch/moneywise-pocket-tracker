@@ -84,3 +84,6 @@ body{background:radial-gradient(ellipse at 12% 0%,#12485a 0,transparent 38%),rad
 .modal-backdrop{background:#020d13bb}.modal-card{background:#0b2631;border:1px solid #2b5962;color:#e8f7f7}.modal-form label{color:#a9c7cb}.segmented{background:#123641}.segmented button{color:#94b4bb}.segmented button.active{background:#1b5260;color:#70e7d6}.secondary-btn{background:#153a45;border-color:#32616b;color:#c4e2e4}.toast{background:#0f4b50;border:1px solid #267b7d;color:#eaffff}
 @media(max-width:650px){.daily-bucket-layout{grid-template-columns:1fr;gap:8px;padding:6px 0}.bucket-stage{min-height:210px}.bucket{width:112px;height:132px}.drop-week{gap:5px;margin-top:17px}.water-drop{width:31px;height:38px}.drop-helper{max-width:none}}
 @media(prefers-reduced-motion:reduce){.bucket-water,.water-drop.filled{animation:none}.bucket-water,.water-drop{transition:none}}
+
+/* Ocean Flow layout fix: the insights section now contains one full-width panel. */
+.insights-grid{grid-template-columns:1fr}
