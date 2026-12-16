@@ -156,7 +156,7 @@ function DailyTracking({transactions,targetPerDay}) {
     <div className="panel-head"><div><p className="eyebrow">BUILD YOUR SAVINGS HABIT</p><h2>Daily water drops</h2></div><span className="period-pill"><CalendarDays size={14}/> 7-day tracker</span></div>
     <div className="daily-bucket-layout">
       <div className="bucket-stage" aria-label={"Today bucket is "+Math.round(fill)+" percent full"}>
-        <div className="bucket-glow"></div><div className="bucket"><div className="bucket-water" style={{height:fill+"%"}}><span className="water-shine"></span></div><div className="bucket-glass"></div></div>
+        <div className="bucket-glow"></div><div className="bucket"><div className="bucket-water" style={{height:fill+"%","--fill":fill+"%"}}><span className="water-shine"></span></div><div className="bucket-glass"></div></div>
         <div className="bucket-caption"><strong>{money(Math.max(0,todayNet))}</strong><span>saved today</span></div>
       </div>
       <div className="drops-side">
