@@ -11,3 +11,27 @@
 @media(max-width:850px){.page{padding:30px 20px 20px}.main-grid{grid-template-columns:1fr 1fr}.category-content{gap:8px}.donut-wrap{width:125px;height:125px}.category-list{gap:10px}}
 @media(max-width:650px){.topbar{height:64px;padding:0 17px}.local-badge{font-size:0;padding:8px}.local-badge .pulse{margin:0}.topbar-right{gap:10px}.page{padding:27px 15px 18px}.welcome-row{align-items:flex-start;gap:14px}.welcome-row h1{font-size:25px}.welcome-row .muted{font-size:11px;max-width:210px}.welcome-row>.primary-btn{font-size:0;width:42px;height:42px;padding:0;flex-shrink:0}.welcome-row>.primary-btn svg{width:20px;height:20px}.stats-grid{grid-template-columns:1fr 1fr;gap:10px}.stat-card{padding:14px;min-height:116px}.stat-card:last-child{grid-column:span 2}.stat-card>strong{font-size:21px}.main-grid,.insights-grid{grid-template-columns:1fr;gap:12px}.panel{padding:17px;border-radius:17px}.area-wrap{height:165px}.category-content{gap:18px}.donut-wrap{width:145px;height:145px}.category-list{gap:13px}.filters{flex-wrap:wrap}.search-box{flex-basis:100%}.filters select{flex:1;min-width:0}.transaction-row{gap:9px}.transaction-symbol{width:33px;height:33px}.transaction-main span{max-width:180px}.transaction-row>strong{font-size:11px}.row-actions{opacity:1}.row-actions button{padding:5px}.transactions-panel{padding:17px 14px 8px}.transactions-heading h2{font-size:16px}footer{flex-wrap:wrap;gap:9px;line-height:1.4}.goal-numbers strong{font-size:18px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
+/* MoneyWise black / green / red theme */
+:root{color-scheme:dark;--ink:#f2f5f2;--muted:#929b95;--line:#29312d;--green:#22c55e;--blue:#22c55e;--rose:#ef4444;--glass:rgba(19,24,21,.88)}
+body{background:radial-gradient(ellipse at 8% 0%,#123322 0,transparent 34%),radial-gradient(ellipse at 100% 12%,#351719 0,transparent 27%),#090c0a;color:#f2f5f2}
+.glass{background:rgba(17,22,19,.88);border:1px solid #29332d;box-shadow:0 12px 40px rgba(0,0,0,.28),inset 0 1px rgba(255,255,255,.025)}
+.topbar{border-color:#252d28}.brand{color:#f2f5f2}.brand-mark{background:#163a26;color:#4ade80}.brand-dot{color:#22c55e}.local-badge,.period-pill,.record-count{background:#1c241f;color:#a5b0a8}.pulse{background:#22c55e;box-shadow:0 0 0 3px #22c55e25}
+.icon-btn,.soft-icon{background:#202923;color:#c1cbc3}.avatar{background:#26352b;color:#86efac}
+.eyebrow{color:#849189}.welcome-row h1,.panel h2,.transactions-heading h2,.modal-head h2{color:#f3f6f3}.muted{color:#929d95}
+.primary-btn{background:linear-gradient(135deg,#22c55e,#15803d);color:#06130a;box-shadow:0 8px 18px #16a34a30}.primary-btn:hover{box-shadow:0 11px 24px #16a34a45}
+.stat-card,.panel{background:rgba(18,23,20,.92);border-color:#29332d;box-shadow:0 10px 35px rgba(0,0,0,.22)}
+.stat-top,.stat-card small,.chart-legend,.chart-foot,.category-line,.category-line b,.goal-numbers span,.progress-meta,.goal-bottom,.transaction-main span{color:#98a39b}
+.stat-icon{background:#1b2d21;color:#4ade80}.mint .stat-icon{background:#173522;color:#4ade80}.rose .stat-icon{background:#3a1c20;color:#f87171}.blue .stat-icon{background:#173522;color:#4ade80}
+.stat-card>strong{color:#f4f7f4}.stat-card.rose>strong{color:#f87171}.stat-card.mint>strong{color:#4ade80}
+.goal-panel{background:linear-gradient(145deg,#151d18,#111714)}.goal-icon{background:#183a25;color:#4ade80}.goal-numbers strong{color:#f2f5f2}
+.progress-track{background:#2a342e}.progress-fill{background:linear-gradient(90deg,#16a34a,#4ade80)}.progress-meta b,.trend-note{color:#4ade80}.goal-bottom{border-color:#29332d}.goal-bottom button{color:#4ade80}
+.legend-dot.income{background:#22c55e}.legend-dot.spent{background:#ef4444}
+.chart-foot,.goal-bottom,.transaction-row{border-color:#29332d}.period-pill{color:#a5b0a8}
+.donut-center strong{color:#f4f7f4}.donut-center span{color:#98a39b}.category-line{color:#aab4ad}.category-line b{color:#e4eae5}
+.sparkle{color:#4ade80;background:#1c3023}.mint-insight{background:#14291c}.peach-insight{background:#351b1d}.insight-icon{background:#203629;color:#4ade80}.peach-insight .insight-icon{background:#482326;color:#f87171}.insight-card b{color:#e9f0eb}.insight-card p,.insight-tip{color:#a0aaa3}
+.record-count{color:#a5b0a8}.search-box{background:#111713;border-color:#303a33;color:#aab5ad}.search-box input{color:#f2f5f2}.filters select,.modal-form select,.modal-form input{background:#111713;border-color:#303a33;color:#dce5de}
+.transaction-row{border-color:#28312b}.transaction-symbol.symbol-in{background:#173522;color:#4ade80}.transaction-symbol.symbol-out{background:#3b1d20;color:#f87171}.transaction-main b{color:#edf2ee}.amount-in{color:#4ade80}.amount-out{color:#f87171}.row-actions button{color:#a0aaa3}.row-actions button:hover{background:#28332c;color:#fff}
+.empty-state{color:#a0aaa3}.empty-state svg{color:#758279}footer{color:#7f8b82}footer>span:first-child{color:#dce5de}.footer-heart{color:#ef4444}
+.modal-backdrop{background:rgba(0,0,0,.68)}.modal-card{background:#141a16;border:1px solid #303a33;color:#edf2ee}.modal-form label{color:#aeb9b0}.modal-form input,.modal-form select{color:#edf2ee}.segmented{background:#202923}.segmented button{color:#a0aaa3}.segmented button.active{background:#26372b;color:#4ade80;box-shadow:none}.secondary-btn{background:#202923;border-color:#354139;color:#c3cdc5}.form-error{color:#f87171}.toast{background:#183b25;color:#d8ffe4;border:1px solid #28623a}
+@media(prefers-reduced-motion:reduce){.primary-btn{transform:none}}
