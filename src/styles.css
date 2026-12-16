@@ -35,3 +35,52 @@ body{background:radial-gradient(ellipse at 8% 0%,#123322 0,transparent 34%),radi
 .empty-state{color:#a0aaa3}.empty-state svg{color:#758279}footer{color:#7f8b82}footer>span:first-child{color:#dce5de}.footer-heart{color:#ef4444}
 .modal-backdrop{background:rgba(0,0,0,.68)}.modal-card{background:#141a16;border:1px solid #303a33;color:#edf2ee}.modal-form label{color:#aeb9b0}.modal-form input,.modal-form select{color:#edf2ee}.segmented{background:#202923}.segmented button{color:#a0aaa3}.segmented button.active{background:#26372b;color:#4ade80;box-shadow:none}.secondary-btn{background:#202923;border-color:#354139;color:#c3cdc5}.form-error{color:#f87171}.toast{background:#183b25;color:#d8ffe4;border:1px solid #28623a}
 @media(prefers-reduced-motion:reduce){.primary-btn{transform:none}}
+
+
+/* Ocean Flow redesign: deep ocean surfaces, teal accents and fluid motion */
+:root{--ink:#e8f5f5;--muted:#91aeb4;--line:#24424a;--green:#42d6c3;--blue:#45b7d1;--rose:#ff777d;--glass:rgba(9,30,39,.78);color-scheme:dark}
+body{background:radial-gradient(ellipse at 12% 0%,#12485a 0,transparent 38%),radial-gradient(ellipse at 95% 15%,#123b4a 0,transparent 32%),linear-gradient(145deg,#06141d,#091f2a 58%,#07151e);color:#e8f5f5}
+.glass,.stat-card,.panel{background:rgba(9,30,39,.78);border:1px solid rgba(105,190,199,.17);box-shadow:0 18px 48px rgba(0,0,0,.2),inset 0 1px rgba(204,249,255,.035);backdrop-filter:blur(22px) saturate(145%)}
+.brand,.welcome-row h1,.panel h2,.transactions-heading h2,.modal-head h2{color:#e8f7f7}
+.brand-mark,.goal-icon,.stat-icon{background:#123c49;color:#53dcca}
+.brand-dot,.progress-meta b,.goal-bottom button,.trend-note{color:#54d9ca}
+.eyebrow{color:#6fa5af}.muted,.stat-top,.stat-card small,.transaction-main span,.goal-bottom,.progress-meta{color:#8cabb2}
+.local-badge,.period-pill,.record-count,.filters select{background:#10313c;color:#a6c7cc;border-color:#28515b}
+.icon-btn,.soft-icon,.avatar{background:#123642;color:#b7e9e8}
+.primary-btn{background:linear-gradient(135deg,#36cbb8,#198ba8);color:#03191f;box-shadow:0 10px 24px #1aa5a040}
+.stat-card>strong,.goal-numbers strong,.transaction-main b{color:#e8f7f7}
+.stat-card.rose>strong,.amount-out{color:#ff858b}.stat-card.mint>strong,.amount-in{color:#56dfbd}
+.goal-panel{background:linear-gradient(145deg,rgba(13,54,66,.88),rgba(8,32,43,.9))}
+.progress-track{background:#183e49}.progress-fill{background:linear-gradient(90deg,#168da7,#55e0ca)}
+.goal-bottom,.chart-foot,.transaction-row{border-color:#21434c}
+.insight-card{background:#103943}.mint-insight{background:#103c3d}.peach-insight{background:#3b2933}
+.insight-card b{color:#e5f5f5}.insight-card p,.insight-tip{color:#9ab8be}
+.search-box,.modal-form input,.modal-form select{background:#0a2732;border-color:#28515b;color:#e4f4f4}
+.search-box input{color:#e4f4f4}.transaction-symbol.symbol-in{background:#12463e;color:#59e1c2}.transaction-symbol.symbol-out{background:#482b35;color:#ff858b}
+.empty-state{color:#9ab8be}
+.daily-panel{overflow:hidden;position:relative;background:linear-gradient(135deg,rgba(12,54,67,.94),rgba(7,29,41,.94))}
+.daily-panel:after{content:"";position:absolute;width:260px;height:260px;border-radius:50%;right:-90px;top:-130px;background:#27a6b51c;filter:blur(8px);pointer-events:none}
+.daily-bucket-layout{display:grid;grid-template-columns:minmax(180px,.75fr) 1.4fr;gap:26px;align-items:center;padding:14px 8px 2px}
+.bucket-stage{min-height:245px;display:flex;align-items:center;justify-content:center;flex-direction:column;position:relative}
+.bucket-glow{position:absolute;width:175px;height:150px;border-radius:50%;background:#27d4cf22;filter:blur(30px);bottom:42px}
+.bucket{width:126px;height:150px;position:relative;overflow:hidden;border:3px solid #8bdce0a8;border-top:5px solid #9be9e9;border-radius:12px 12px 27px 27px;transform:perspective(260px) rotateX(-3deg);background:linear-gradient(90deg,#c6ffff12,#c6ffff03 35%,#c6ffff19);box-shadow:inset 0 0 20px #9cfbff12,0 18px 34px #0004}
+.bucket:before{content:"";position:absolute;top:-8px;left:-5px;right:-5px;height:12px;border:3px solid #a1eeee;border-radius:50%;z-index:3}
+.bucket-water{position:absolute;bottom:0;left:0;right:0;background:linear-gradient(180deg,#51e4d5aa,#1396b8d9 45%,#08718fcf);transition:height .9s cubic-bezier(.2,.8,.2,1);border-radius:42% 42% 0 0/8% 8% 0 0;animation:water-rise 1.2s ease both}
+.bucket-water:before{content:"";position:absolute;top:-5px;left:-10%;width:120%;height:12px;border-radius:50%;background:#8ff9e8a8;animation:water-wave 3.5s ease-in-out infinite}
+.water-shine{position:absolute;top:18px;left:15px;width:7px;height:55%;border-radius:9px;background:#d9ffff50;filter:blur(2px)}
+.bucket-glass{position:absolute;inset:0;background:linear-gradient(105deg,#fff2,transparent 35%,#fff1 70%,transparent);pointer-events:none}
+.bucket-caption{display:flex;flex-direction:column;align-items:center;margin-top:14px;gap:3px}.bucket-caption strong{font:800 20px Manrope;color:#8bf3df}.bucket-caption span{font-size:10px;color:#91b8bf}
+.drop-summary{display:flex;align-items:baseline;gap:9px}.drop-summary strong{font:800 32px Manrope;color:#6de5d4}.drop-summary span{font-size:11px;color:#93b5bc}
+.drop-helper{font-size:11px;line-height:1.6;color:#9abac0;max-width:390px}.drop-helper b{color:#d8ffff}
+.drop-week{display:grid;grid-template-columns:repeat(7,1fr);gap:9px;margin:22px 0 15px}
+.drop-day{display:flex;align-items:center;gap:7px;flex-direction:column}.drop-day small{font-size:10px;color:#8fb2ba}
+.water-drop{width:34px;height:42px;display:grid;place-items:center;border-radius:55% 55% 58% 58%;background:#153b49;border:1px solid #3d7682;transform:rotate(0deg);transition:transform .25s,background .3s,box-shadow .3s;clip-path:path("M 17 0 C 12 9 2 19 2 27 C 2 37 9 42 17 42 C 25 42 32 37 32 27 C 32 19 22 9 17 0 Z")}
+.water-drop span{font-size:18px;filter:grayscale(1);opacity:.55}.water-drop.filled{background:linear-gradient(145deg,#4be4d1,#1688a7);box-shadow:0 0 17px #35d4c655;animation:drop-pop .5s both}.water-drop.filled span{filter:none;opacity:1}
+.drop-legend{display:flex;gap:16px;flex-wrap:wrap;font-size:9px;color:#89aeb6}.drop-legend span{display:flex;align-items:center;gap:6px}.drop-dot{width:7px;height:7px;border-radius:50%;display:inline-block}.drop-dot.done{background:#52dfc9}.drop-dot.empty{background:#355865}
+@keyframes water-rise{from{height:0}to{height:var(--fill,100%)}}
+@keyframes water-wave{0%,100%{transform:translateX(-4%) scaleY(1)}50%{transform:translateX(4%) scaleY(1.4)}}
+@keyframes drop-pop{0%{transform:scale(.65);opacity:.5}70%{transform:scale(1.12)}100%{transform:scale(1);opacity:1}}
+.transaction-row>strong{color:#e6f5f5}.row-actions button{color:#93b1b7}.row-actions button:hover{background:#1a4652;color:#eaffff}
+.modal-backdrop{background:#020d13bb}.modal-card{background:#0b2631;border:1px solid #2b5962;color:#e8f7f7}.modal-form label{color:#a9c7cb}.segmented{background:#123641}.segmented button{color:#94b4bb}.segmented button.active{background:#1b5260;color:#70e7d6}.secondary-btn{background:#153a45;border-color:#32616b;color:#c4e2e4}.toast{background:#0f4b50;border:1px solid #267b7d;color:#eaffff}
+@media(max-width:650px){.daily-bucket-layout{grid-template-columns:1fr;gap:8px;padding:6px 0}.bucket-stage{min-height:210px}.bucket{width:112px;height:132px}.drop-week{gap:5px;margin-top:17px}.water-drop{width:31px;height:38px}.drop-helper{max-width:none}}
+@media(prefers-reduced-motion:reduce){.bucket-water,.water-drop.filled{animation:none}.bucket-water,.water-drop{transition:none}}

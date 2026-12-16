@@ -1,9 +1,5 @@
 import React, { useEffect, useMemo, useState } from "react";
 import {
-  Area, AreaChart, CartesianGrid, ResponsiveContainer, Tooltip,
-  PieChart, Pie, Cell
-} from "recharts";
-import {
   ArrowDownLeft, ArrowUpRight, Bell, CalendarDays, Check, ChevronDown,
   CircleHelp, Edit3, Filter, LayoutDashboard, Plus, Search, Sparkles,
   Target, Trash2, Wallet, X, TrendingUp, PiggyBank
@@ -11,7 +7,6 @@ import {
 
 const KEY = "moneywise.transactions.v1";
 const GOAL_KEY = "moneywise.goal.v1";
-const COLORS = ["#22c55e", "#ef4444", "#86efac", "#f87171", "#15803d", "#b91c1c"];
 const CATEGORIES = ["Pocket money", "Food & snacks", "Travel", "Books", "Entertainment", "Shopping", "Other"];
 const dateKey = (date) => { const y = date.getFullYear(); const m = String(date.getMonth() + 1).padStart(2, "0"); const d = String(date.getDate()).padStart(2, "0"); return `${y}-${m}-${d}`; };
 const today = () => dateKey(new Date());
@@ -77,15 +72,7 @@ function App() {
       && (!cutoff || t.date >= cutoff)).sort((a,b) => b.date.localeCompare(a.date));
   }, [transactions, query, category, range]);
 
-  const trend = useMemo(() => {
-    return Array.from({length: 7}, (_,i) => {
-      const date = addDays(new Date(), -(6-i));
-      const key = dateKey(date);
-      const day = transactions.filter(t => t.date === key);
-      return { day: date.toLocaleDateString("en-IN",{weekday:"short"}), income: day.filter(t=>t.type==="in").reduce((s,t)=>s+Number(t.amount),0),
-        spent: day.filter(t=>t.type==="out").reduce((s,t)=>s+Number(t.amount),0) };
-    });
-  }, [transactions]);
+
 
   function notify(message) { setToast(message); window.setTimeout(() => setToast(""), 2400); }
   function saveTransaction(data) {
@@ -118,16 +105,7 @@ function App() {
       </section>
 
       <section className="main-grid">
-        <div className="panel chart-panel">
-          <div className="panel-head"><div><p className="eyebrow">YOUR ACTIVITY</p><h2>Money flow</h2></div><span className="period-pill"><CalendarDays size={14}/> Last 7 days</span></div>
-          <div className="chart-legend"><span><i className="legend-dot income"/> Received</span><span><i className="legend-dot spent"/> Spent</span></div>
-          <div className="area-wrap"><ResponsiveContainer width="100%" height="100%"><AreaChart data={trend} margin={{top:10,right:8,left:-22,bottom:0}}>
-            <defs><linearGradient id="incomeFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#22c55e" stopOpacity={.25}/><stop offset="100%" stopColor="#22c55e" stopOpacity={0}/></linearGradient><linearGradient id="spentFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#ef4444" stopOpacity={.2}/><stop offset="100%" stopColor="#ef4444" stopOpacity={0}/></linearGradient></defs>
-            <CartesianGrid stroke="#29332d" vertical={false} strokeDasharray="4 5"/><Tooltip formatter={v=>money(v)} contentStyle={{border:"1px solid #303a33",borderRadius:14,boxShadow:"0 10px 30px #22335512"}}/>
-            <Area type="monotone" dataKey="income" name="Received" stroke="#22c55e" strokeWidth={2.5} fill="url(#incomeFill)"/><Area type="monotone" dataKey="spent" name="Spent" stroke="#ef4444" strokeWidth={2.5} fill="url(#spentFill)"/>
-          </AreaChart></ResponsiveContainer></div>
-          <div className="chart-foot"><span>Small steps make a big difference.</span><span className="trend-note"><TrendingUp size={14}/> Keep it up</span></div>
-        </div>
+        <DailyTracking transactions={transactions} targetPerDay={daily} />
 
         <div className="panel goal-panel">
           <div className="panel-head"><div><p className="eyebrow">YOUR NEXT MILESTONE</p><h2>Savings goal</h2></div><button className="soft-icon" onClick={()=>setGoalModal(true)} aria-label="Edit savings goal"><Edit3 size={16}/></button></div>
@@ -140,11 +118,6 @@ function App() {
       </section>
 
       <section className="insights-grid">
-        <div className="panel category-panel">
-          <div className="panel-head"><div><p className="eyebrow">SPENDING BREAKDOWN</p><h2>Where it goes</h2></div></div>
-          {byCategory.length ? <div className="category-content"><div className="donut-wrap"><ResponsiveContainer width="100%" height="100%"><PieChart><Pie data={byCategory} dataKey="value" nameKey="name" innerRadius="65%" outerRadius="92%" paddingAngle={3} stroke="none">{byCategory.map((entry,i)=><Cell key={entry.name} fill={COLORS[i%COLORS.length]}/>)}</Pie><Tooltip formatter={v=>money(v)}/></PieChart></ResponsiveContainer><div className="donut-center"><strong>{money(totals.spent)}</strong><span>Total spent</span></div></div><div className="category-list">{byCategory.slice(0,5).map((item,i)=><div className="category-line" key={item.name}><span className="category-name"><i style={{background:COLORS[i%COLORS.length]}}/>{item.name}</span><b>{Math.round(item.value/totals.spent*100)}%</b></div>)}</div></div>
-          : <EmptyState text="Add an expense to see your spending breakdown."/>}
-        </div>
         <div className="panel alerts-panel">
           <div className="panel-head"><div><p className="eyebrow">A LITTLE GUIDANCE</p><h2>Smart insights</h2></div><span className="sparkle"><Sparkles size={17}/></span></div>
           <div className="insight-card mint-insight"><span className="insight-icon"><PiggyBank size={18}/></span><div><b>{remaining === 0 ? "You're at your savings target!" : daysLeft > 0 ? `Save ${money(daily)} a day to reach your goal.` : "Your goal date is here."}</b><p>{remaining === 0 ? "Your current balance meets or exceeds the target. Nice work!" : daysLeft > 0 ? `${money(remaining)} left across ${daysLeft} day${daysLeft===1?"":"s"} until ${new Date(`${goal.date}T00:00:00`).toLocaleDateString("en-IN",{day:"numeric",month:"short"})}.` : `You still need ${money(remaining)} to reach your goal.`}</p></div></div>
@@ -169,6 +142,32 @@ function App() {
   </div>;
 }
 
+function DailyTracking({transactions,targetPerDay}) {
+  const days=Array.from({length:7},(_,i)=>{
+    const date=addDays(new Date(),i-6), key=dateKey(date);
+    const rows=transactions.filter(t=>t.date===key);
+    const income=rows.filter(t=>t.type==="in").reduce((n,t)=>n+Number(t.amount),0);
+    const spent=rows.filter(t=>t.type==="out").reduce((n,t)=>n+Number(t.amount),0);
+    return {key,label:date.toLocaleDateString("en-IN",{weekday:"short"}),net:income-spent};
+  });
+  const todayNet=days[6].net, target=Math.max(1,Number(targetPerDay)||100);
+  const fill=Math.min(100,Math.max(0,todayNet/target*100));
+  return <div className="panel daily-panel">
+    <div className="panel-head"><div><p className="eyebrow">BUILD YOUR SAVINGS HABIT</p><h2>Daily water drops</h2></div><span className="period-pill"><CalendarDays size={14}/> 7-day tracker</span></div>
+    <div className="daily-bucket-layout">
+      <div className="bucket-stage" aria-label={"Today bucket is "+Math.round(fill)+" percent full"}>
+        <div className="bucket-glow"></div><div className="bucket"><div className="bucket-water" style={{height:fill+"%","--fill":fill+"%"}}><span className="water-shine"></span></div><div className="bucket-glass"></div></div>
+        <div className="bucket-caption"><strong>{money(Math.max(0,todayNet))}</strong><span>saved today</span></div>
+      </div>
+      <div className="drops-side">
+        <div className="drop-summary"><strong>{Math.round(fill)}%</strong><span>of daily target</span></div>
+        <p className="drop-helper">Every small saving adds another drop to your bucket. Your daily target is <b>{money(target)}</b>.</p>
+        <div className="drop-week">{days.map((d)=><div className="drop-day" key={d.key}><span className={"water-drop "+(d.net>0?"filled":"")}><span>💧</span></span><small>{d.label}</small></div>)}</div>
+        <div className="drop-legend"><span><i className="drop-dot done"></i> Net positive day</span><span><i className="drop-dot empty"></i> No savings yet</span></div>
+      </div>
+    </div>
+  </div>;
+}
 function StatCard({label,value,icon,tone,foot}) {
   return <div className={`stat-card glass ${tone}`}><div className="stat-top"><span>{label}</span><span className="stat-icon">{icon}</span></div><strong>{value}</strong><small>{foot}</small></div>;
 }
