@@ -13,7 +13,9 @@ const KEY = "moneywise.transactions.v1";
 const GOAL_KEY = "moneywise.goal.v1";
 const COLORS = ["#6477e8", "#35a98a", "#f2ae55", "#e77b91", "#8b70c9", "#55a9c9"];
 const CATEGORIES = ["Pocket money", "Food & snacks", "Travel", "Books", "Entertainment", "Shopping", "Other"];
-const today = () => new Date().toISOString().slice(0, 10);
+const dateKey = (date) => { const y = date.getFullYear(); const m = String(date.getMonth() + 1).padStart(2, "0"); const d = String(date.getDate()).padStart(2, "0"); return `${y}-${m}-${d}`; };
+const today = () => dateKey(new Date());
+const addDays = (date, days) => { const result = new Date(date); result.setDate(result.getDate() + days); return result; };
 const money = n => new Intl.NumberFormat("en-IN", { style: "currency", currency: "INR", maximumFractionDigits: 0 }).format(Number(n || 0));
 const daysBetween = (a, b) => Math.max(0, Math.ceil((new Date(`${b}T23:59:59`) - new Date(`${a}T00:00:00`)) / 86400000));
 const uid = () => globalThis.crypto?.randomUUID?.() || `${Date.now()}-${Math.random().toString(16).slice(2)}`;
@@ -23,7 +25,7 @@ function load(key, fallback) {
   catch { return fallback; }
 }
 function seed() {
-  const d = (offset) => { const x = new Date(); x.setDate(x.getDate() - offset); return x.toISOString().slice(0,10); };
+  const d = (offset) => dateKey(addDays(new Date(), -offset));
   return [
     { id: uid(), date: d(0), type: "in", category: "Pocket money", amount: 1200, note: "Monthly pocket money" },
     { id: uid(), date: d(0), type: "out", category: "Food & snacks", amount: 120, note: "Lunch and snacks" },
@@ -36,7 +38,7 @@ function seed() {
 
 function App() {
   const [transactions, setTransactions] = useState(() => load(KEY, null) || seed());
-  const [goal, setGoal] = useState(() => load(GOAL_KEY, { title: "New headphones", target: 3000, date: new Date(Date.now()+30*86400000).toISOString().slice(0,10) }));
+  const [goal, setGoal] = useState(() => load(GOAL_KEY, { title: "New headphones", target: 3000, date: dateKey(addDays(new Date(), 30)) }));
   const [modal, setModal] = useState(false);
   const [goalModal, setGoalModal] = useState(false);
   const [editing, setEditing] = useState(null);
@@ -68,8 +70,8 @@ function App() {
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
-    const cutoff = range === "7" ? new Date(Date.now()-6*86400000).toISOString().slice(0,10)
-      : range === "30" ? new Date(Date.now()-29*86400000).toISOString().slice(0,10) : "";
+    const cutoff = range === "7" ? dateKey(addDays(new Date(), -6))
+      : range === "30" ? dateKey(addDays(new Date(), -29)) : "";
     return [...transactions].filter(t => (!q || `${t.note} ${t.category} ${t.amount} ${t.type}`.toLowerCase().includes(q))
       && (category === "All categories" || t.category === category)
       && (!cutoff || t.date >= cutoff)).sort((a,b) => b.date.localeCompare(a.date));
@@ -77,8 +79,8 @@ function App() {
 
   const trend = useMemo(() => {
     return Array.from({length: 7}, (_,i) => {
-      const date = new Date(); date.setDate(date.getDate()-(6-i));
-      const key = date.toISOString().slice(0,10);
+      const date = addDays(new Date(), -(6-i));
+      const key = dateKey(date);
       const day = transactions.filter(t => t.date === key);
       return { day: date.toLocaleDateString("en-IN",{weekday:"short"}), income: day.filter(t=>t.type==="in").reduce((s,t)=>s+Number(t.amount),0),
         spent: day.filter(t=>t.type==="out").reduce((s,t)=>s+Number(t.amount),0) };
