@@ -11,7 +11,7 @@ import {
 
 const KEY = "moneywise.transactions.v1";
 const GOAL_KEY = "moneywise.goal.v1";
-const COLORS = ["#6477e8", "#35a98a", "#f2ae55", "#e77b91", "#8b70c9", "#55a9c9"];
+const COLORS = ["#22c55e", "#ef4444", "#86efac", "#f87171", "#15803d", "#b91c1c"];
 const CATEGORIES = ["Pocket money", "Food & snacks", "Travel", "Books", "Entertainment", "Shopping", "Other"];
 const dateKey = (date) => { const y = date.getFullYear(); const m = String(date.getMonth() + 1).padStart(2, "0"); const d = String(date.getDate()).padStart(2, "0"); return `${y}-${m}-${d}`; };
 const today = () => dateKey(new Date());
@@ -122,9 +122,9 @@ function App() {
           <div className="panel-head"><div><p className="eyebrow">YOUR ACTIVITY</p><h2>Money flow</h2></div><span className="period-pill"><CalendarDays size={14}/> Last 7 days</span></div>
           <div className="chart-legend"><span><i className="legend-dot income"/> Received</span><span><i className="legend-dot spent"/> Spent</span></div>
           <div className="area-wrap"><ResponsiveContainer width="100%" height="100%"><AreaChart data={trend} margin={{top:10,right:8,left:-22,bottom:0}}>
-            <defs><linearGradient id="incomeFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#42b99b" stopOpacity={.25}/><stop offset="100%" stopColor="#42b99b" stopOpacity={0}/></linearGradient><linearGradient id="spentFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#e88da0" stopOpacity={.2}/><stop offset="100%" stopColor="#e88da0" stopOpacity={0}/></linearGradient></defs>
-            <CartesianGrid stroke="#e9edf4" vertical={false} strokeDasharray="4 5"/><Tooltip formatter={v=>money(v)} contentStyle={{border:"1px solid #e7ebf2",borderRadius:14,boxShadow:"0 10px 30px #22335512"}}/>
-            <Area type="monotone" dataKey="income" name="Received" stroke="#35a98a" strokeWidth={2.5} fill="url(#incomeFill)"/><Area type="monotone" dataKey="spent" name="Spent" stroke="#df8296" strokeWidth={2.5} fill="url(#spentFill)"/>
+            <defs><linearGradient id="incomeFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#22c55e" stopOpacity={.25}/><stop offset="100%" stopColor="#22c55e" stopOpacity={0}/></linearGradient><linearGradient id="spentFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#ef4444" stopOpacity={.2}/><stop offset="100%" stopColor="#ef4444" stopOpacity={0}/></linearGradient></defs>
+            <CartesianGrid stroke="#29332d" vertical={false} strokeDasharray="4 5"/><Tooltip formatter={v=>money(v)} contentStyle={{border:"1px solid #303a33",borderRadius:14,boxShadow:"0 10px 30px #22335512"}}/>
+            <Area type="monotone" dataKey="income" name="Received" stroke="#22c55e" strokeWidth={2.5} fill="url(#incomeFill)"/><Area type="monotone" dataKey="spent" name="Spent" stroke="#ef4444" strokeWidth={2.5} fill="url(#spentFill)"/>
           </AreaChart></ResponsiveContainer></div>
           <div className="chart-foot"><span>Small steps make a big difference.</span><span className="trend-note"><TrendingUp size={14}/> Keep it up</span></div>
         </div>
